@@ -2563,7 +2563,7 @@ function adsRangeParams(args = {}, extra = {}) {
 }
 
 export async function getAdsOverview(args = {}) {
-  return doGet("/pnl/ads/overview", adsRangeParams(args));
+  return doGet("/pnl/ads/overview", adsRangeParams(args, { channel: args.channel || "all" }));
 }
 
 export async function getAdsCampaigns(args = {}) {
@@ -2578,7 +2578,7 @@ export async function getAdsCampaignAds(args = {}) {
 }
 
 export async function getAdsProducts(args = {}) {
-  return doGet("/pnl/ads/products", adsRangeParams(args));
+  return doGet("/pnl/ads/products", adsRangeParams(args, { channel: args.channel || "all" }));
 }
 
 export async function getAdsLandingPages(args = {}) {
